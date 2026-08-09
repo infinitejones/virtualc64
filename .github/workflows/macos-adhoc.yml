@@ -11,14 +11,9 @@ on:
 
 jobs:
   build:
-    # macos-26 carries a toolchain closest to upstream's; macos-15 is the
-    # fallback if that label is unavailable or its Swift version is too old.
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26, macos-15]
-
-    runs-on: ${{ matrix.runner }}
+    # macos-26 predates the macOS 27 regression and carries a new enough Swift.
+    # macos-15 was tried too, but its toolchain is too old to compile this source.
+    runs-on: macos-26
 
     steps:
     - name: Checkout
@@ -46,5 +41,5 @@ jobs:
     - name: Upload app
       uses: actions/upload-artifact@v4
       with:
-        name: VirtualC64-app-${{ matrix.runner }}
+        name: VirtualC64-app
         path: VirtualC64.tar.gz
