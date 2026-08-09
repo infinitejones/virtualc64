@@ -6,6 +6,8 @@ name: macOS ad-hoc build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ macos27-build ]
 
 jobs:
   build:
