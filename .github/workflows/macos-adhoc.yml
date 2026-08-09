@@ -1,0 +1,48 @@
+name: macOS ad-hoc build
+
+# Builds VirtualC64.app on a runner whose OS predates the macOS 27 AppKit
+# regression that crashes ibtool on nibs containing NSTableView/NSOutlineView.
+# The resulting .app is ad-hoc signed and downloadable as an artifact.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # macos-26 carries a toolchain closest to upstream's; macos-15 is the
+    # fallback if that label is unavailable or its Swift version is too old.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-15]
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Build
+      run: |
+        xcodebuild \
+          -project VirtualC64.xcodeproj \
+          -scheme VirtualC64 \
+          -configuration Release \
+          -destination 'platform=macOS,arch=arm64' \
+          -derivedDataPath build \
+          CODE_SIGN_IDENTITY="-" \
+          CODE_SIGN_STYLE=Manual \
+          DEVELOPMENT_TEAM="" \
+          PROVISIONING_PROFILE_SPECIFIER="" \
+          build
+
+    # Tar first: upload-artifact zips its input and drops executable bits and
+    # symlinks, which leaves an .app bundle that will not launch.
+    - name: Pack app
+      run: tar -czf VirtualC64.tar.gz -C build/Build/Products/Release VirtualC64.app
+
+    - name: Upload app
+      uses: actions/upload-artifact@v4
+      with:
+        name: VirtualC64-app-${{ matrix.runner }}
+        path: VirtualC64.tar.gz
