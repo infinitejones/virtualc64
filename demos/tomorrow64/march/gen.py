@@ -12,9 +12,15 @@ LG = lambda v: 0 if v <= 0 else max(1, min(127, int(round(18*log2(v)))))
 ex = [min(65535, int(round(2**(i/18)*4*.85))) if i > 1 else 0 for i in range(256)]
 lumB = [int(1+13*(i/24)**1.7+.5) for i in range(25)]; lumD = [int(6*(i/24)**1.5+.5) for i in range(25)]
 B = lambda n, v: f"{n} .byte " + ",".join(str(int(x) & 255) for x in v) + "\n"
-s = B("sm", sm)+B("lg", [LG(i) for i in range(65)])+B("lumt", lumB+lumD)
+s = B("sm", sm)+B("lg", [LG(i) for i in range(41)])+B("lumt", lumB+lumD)
 open('small.inc', 'w').write(s)
 open('big.inc', 'w').write(B("sqf", sqf)+B("dist", dist)+B("exlo", [e & 255 for e in ex])+B("exhi", [e >> 8 for e in ex]))
+# the drive has 2 KB in total: overlap the zeros of `sm` with the zeros of `exhi`, use the tails for code
+assert all(v == 0 for v in sm[28:]) and all(e < 256 for e in ex[:68])
+open('drv1.inc', 'w').write(B("lg", [LG(i) for i in range(41)])+B("lumt", lumB+lumD))
+open('drv2.inc', 'w').write(B("sm", sm[:28])+B("exhi", [e >> 8 for e in ex[:217]]))
+open('drv3.inc', 'w').write(B("exlo", [e & 255 for e in ex[:217]]))
+open('drv4.inc', 'w').write(B("sqf", sqf)+B("dist", dist))
 HOR = 13
 rows = [(r-HOR)*1.6 for r in range(50)]
 c = B("rowlv", [LG(v) if v > 0 else 0 for v in rows])

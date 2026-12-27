@@ -72,3 +72,7 @@ class Vice:
         time.sleep(.2)
         try: os.killpg(s.p.pid, 15)
         except OSError: pass
+def regs(v, sp=0):
+    b = v.cmd(0x31, bytes([sp])); n = b[0] | b[1] << 8; o = 2; d = {}
+    for _ in range(n): d[b[o+1]] = b[o+2] | b[o+3] << 8; o += b[o]+1
+    return d
