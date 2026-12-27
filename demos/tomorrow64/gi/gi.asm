@@ -36,6 +36,7 @@ ax   = $31
 ay   = $32
 passes = $33
 uvp  = $34
+back = $36          ; high byte of the screen being drawn
 
 mapbuf = FR
 
@@ -131,6 +132,9 @@ init    sei
         sta screen+$100,x
         sta screen+$200,x
         sta screen+$300,x
+        .for p in range(4)
+        sta screen+$400+p*256,x
+        .next
         inx
         bne -
         ; wall colours
@@ -157,6 +161,8 @@ init    sei
 -       sta zt,x
         dex
         bpl -
+        lda #>(screen+$400)
+        sta back
         lda #>undo
         sta ulp+1
         lda #>undov
@@ -205,7 +211,7 @@ show    jsr resolve
 -       lda wcL,x
         sta ptr
         lda wcH,x
-        ora #>screen
+        ora back
         sta ptr+1
         ldy wcI,x
         lda radidx,y
@@ -227,7 +233,7 @@ _l      ldy lys,x
         adc lxs,x
         sta ptr
         lda rowH,y
-        adc #>screen
+        adc back
         sta ptr+1
         lda #LAMPCH
         ldy #0
@@ -240,7 +246,7 @@ _l      ldy lys,x
         sta (ptr),y
         dex
         bpl _l
-        rts
+        jmp flip
 WALLCH2 = 30
 
 ; every wall face re-emits what fell on it last time round: infinite bounces, one per update
@@ -567,10 +573,6 @@ movelights
         bne _go
         rts
 _go
-        ldx #1
-_cu     jsr lampcol0
-        dex
-        bpl _cu
 _u      lda ulp+1
         cmp #>undo
         bne _pop
@@ -604,10 +606,6 @@ _empty
         dex
         bpl -
         cli
-        ldx #1
-_cs     jsr lampcol1
-        dex
-        bpl _cs
         lda #0
         sta lt
 _lamp   ldx #0
@@ -627,28 +625,90 @@ _q      jsr setq
         bne _lamp
         rts
 
-lampcol0 lda #15
-        .byte $2c
-lampcol1 lda #9
-        sta t_
-        ldy lys,x
+; show the finished screen during the vertical blank and move the lamps' colour cells with it
+flip    lda frame
+-       cmp frame
+        beq -
+        lda back
+        and #4
+        asl
+        asl
+        ora #$02
+        sta $d018
+        ldx #7              ; put back what was under the lamps, newest first
+        lda painted
+        beq _new
+-       lda lcL,x
+        sta ptr
+        lda lcH,x
+        sta ptr+1
+        ldy #0
+        lda lcV,x
+        sta (ptr),y
+        dex
+        bpl -
+_new    ldx #0
+        stx t_
+_l      ldx t_
+        txa
+        lsr
+        lsr
+        tay
+        lda lxs,y
+        sta lt
+        lda lys,y
+        tay
+        txa
+        and #3
+        tax
         clc
         lda rowL,y
-        adc lxs,x
+        adc lt
         sta ptr
         lda rowH,y
         adc #$d8
         sta ptr+1
-        lda t_
+        clc
+        lda ptr
+        adc cell4,x
+        sta ptr
+        bcc +
+        inc ptr+1
++       ldx t_
+        lda ptr
+        sta lcL,x
+        lda ptr+1
+        sta lcH,x
         ldy #0
+        lda (ptr),y
+        sta lcV,x
+        lda #9
         sta (ptr),y
-        iny
+        inc t_
+        lda t_
+        cmp #8
+        bne _l
+        sta painted
+        lda back            ; draw into the other screen from now on
+        eor #4
+        sta back
+        ldx #24
+-       lda rwL,x
+        sta ptr
+        lda rwH,x
+        sta ptr+1
+        ldy #0
+        lda (ptr),y
+        eor #4
         sta (ptr),y
-        ldy #40
-        sta (ptr),y
-        iny
-        sta (ptr),y
+        dex
+        bpl -
         rts
+cell4   .byte 0,1,40,41
+painted .byte 0
+lcL     .fill 8
+lcH     .fill 8
+lcV     .fill 8
 
 lampq   ldx lt              ; oriented lamp corner: ax along, ay across (2x2)
         lda q_

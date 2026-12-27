@@ -6602,7 +6602,7 @@ v0 lda FR+0,x
 t0 tay
  lda toneH,y
  adc zt
- sta screen+0,x
+rw0 sta screen+$400+0,x
  lda toneL,y
  sta zt
  dex
@@ -6627,7 +6627,7 @@ v1 lda FR+40,x
 t1 tay
  lda toneH,y
  adc zt
- sta screen+40,x
+rw1 sta screen+$400+40,x
  lda toneL,y
  sta zt
  dex
@@ -6652,7 +6652,7 @@ v2 lda FR+80,x
 t2 tay
  lda toneH,y
  adc zt
- sta screen+80,x
+rw2 sta screen+$400+80,x
  lda toneL,y
  sta zt
  dex
@@ -6677,7 +6677,7 @@ v3 lda FR+120,x
 t3 tay
  lda toneH,y
  adc zt
- sta screen+120,x
+rw3 sta screen+$400+120,x
  lda toneL,y
  sta zt
  dex
@@ -6702,7 +6702,7 @@ v4 lda FR+160,x
 t4 tay
  lda toneH,y
  adc zt
- sta screen+160,x
+rw4 sta screen+$400+160,x
  lda toneL,y
  sta zt
  dex
@@ -6727,7 +6727,7 @@ v5 lda FR+200,x
 t5 tay
  lda toneH,y
  adc zt
- sta screen+200,x
+rw5 sta screen+$400+200,x
  lda toneL,y
  sta zt
  dex
@@ -6752,7 +6752,7 @@ v6 lda FR+240,x
 t6 tay
  lda toneH,y
  adc zt
- sta screen+240,x
+rw6 sta screen+$400+240,x
  lda toneL,y
  sta zt
  dex
@@ -6777,7 +6777,7 @@ v7 lda FR+280,x
 t7 tay
  lda toneH,y
  adc zt
- sta screen+280,x
+rw7 sta screen+$400+280,x
  lda toneL,y
  sta zt
  dex
@@ -6802,7 +6802,7 @@ v8 lda FR+320,x
 t8 tay
  lda toneH,y
  adc zt
- sta screen+320,x
+rw8 sta screen+$400+320,x
  lda toneL,y
  sta zt
  dex
@@ -6827,7 +6827,7 @@ v9 lda FR+360,x
 t9 tay
  lda toneH,y
  adc zt
- sta screen+360,x
+rw9 sta screen+$400+360,x
  lda toneL,y
  sta zt
  dex
@@ -6852,7 +6852,7 @@ v10 lda FR+400,x
 t10 tay
  lda toneH,y
  adc zt
- sta screen+400,x
+rw10 sta screen+$400+400,x
  lda toneL,y
  sta zt
  dex
@@ -6877,7 +6877,7 @@ v11 lda FR+440,x
 t11 tay
  lda toneH,y
  adc zt
- sta screen+440,x
+rw11 sta screen+$400+440,x
  lda toneL,y
  sta zt
  dex
@@ -6902,7 +6902,7 @@ v12 lda FR+480,x
 t12 tay
  lda toneH,y
  adc zt
- sta screen+480,x
+rw12 sta screen+$400+480,x
  lda toneL,y
  sta zt
  dex
@@ -6927,7 +6927,7 @@ v13 lda FR+520,x
 t13 tay
  lda toneH,y
  adc zt
- sta screen+520,x
+rw13 sta screen+$400+520,x
  lda toneL,y
  sta zt
  dex
@@ -6952,7 +6952,7 @@ v14 lda FR+560,x
 t14 tay
  lda toneH,y
  adc zt
- sta screen+560,x
+rw14 sta screen+$400+560,x
  lda toneL,y
  sta zt
  dex
@@ -6977,7 +6977,7 @@ v15 lda FR+600,x
 t15 tay
  lda toneH,y
  adc zt
- sta screen+600,x
+rw15 sta screen+$400+600,x
  lda toneL,y
  sta zt
  dex
@@ -7002,7 +7002,7 @@ v16 lda FR+640,x
 t16 tay
  lda toneH,y
  adc zt
- sta screen+640,x
+rw16 sta screen+$400+640,x
  lda toneL,y
  sta zt
  dex
@@ -7027,7 +7027,7 @@ v17 lda FR+680,x
 t17 tay
  lda toneH,y
  adc zt
- sta screen+680,x
+rw17 sta screen+$400+680,x
  lda toneL,y
  sta zt
  dex
@@ -7052,7 +7052,7 @@ v18 lda FR+720,x
 t18 tay
  lda toneH,y
  adc zt
- sta screen+720,x
+rw18 sta screen+$400+720,x
  lda toneL,y
  sta zt
  dex
@@ -7077,7 +7077,7 @@ v19 lda FR+760,x
 t19 tay
  lda toneH,y
  adc zt
- sta screen+760,x
+rw19 sta screen+$400+760,x
  lda toneL,y
  sta zt
  dex
@@ -7102,7 +7102,7 @@ v20 lda FR+800,x
 t20 tay
  lda toneH,y
  adc zt
- sta screen+800,x
+rw20 sta screen+$400+800,x
  lda toneL,y
  sta zt
  dex
@@ -7127,7 +7127,7 @@ v21 lda FR+840,x
 t21 tay
  lda toneH,y
  adc zt
- sta screen+840,x
+rw21 sta screen+$400+840,x
  lda toneL,y
  sta zt
  dex
@@ -7152,7 +7152,7 @@ v22 lda FR+880,x
 t22 tay
  lda toneH,y
  adc zt
- sta screen+880,x
+rw22 sta screen+$400+880,x
  lda toneL,y
  sta zt
  dex
@@ -7177,7 +7177,7 @@ v23 lda FR+920,x
 t23 tay
  lda toneH,y
  adc zt
- sta screen+920,x
+rw23 sta screen+$400+920,x
  lda toneL,y
  sta zt
  dex
@@ -7202,7 +7202,7 @@ v24 lda FR+960,x
 t24 tay
  lda toneH,y
  adc zt
- sta screen+960,x
+rw24 sta screen+$400+960,x
  lda toneL,y
  sta zt
  dex
@@ -7213,6 +7213,8 @@ s24 lda #255
  bcc t24
 u24
  rts
+rwL .byte <(rw0+2),<(rw1+2),<(rw2+2),<(rw3+2),<(rw4+2),<(rw5+2),<(rw6+2),<(rw7+2),<(rw8+2),<(rw9+2),<(rw10+2),<(rw11+2),<(rw12+2),<(rw13+2),<(rw14+2),<(rw15+2),<(rw16+2),<(rw17+2),<(rw18+2),<(rw19+2),<(rw20+2),<(rw21+2),<(rw22+2),<(rw23+2),<(rw24+2)
+rwH .byte >(rw0+2),>(rw1+2),>(rw2+2),>(rw3+2),>(rw4+2),>(rw5+2),>(rw6+2),>(rw7+2),>(rw8+2),>(rw9+2),>(rw10+2),>(rw11+2),>(rw12+2),>(rw13+2),>(rw14+2),>(rw15+2),>(rw16+2),>(rw17+2),>(rw18+2),>(rw19+2),>(rw20+2),>(rw21+2),>(rw22+2),>(rw23+2),>(rw24+2)
 .align 256
 toneL .byte 0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
 toneH .byte 0,0,0,0,0,15,15,15,15,15,30,30,30,30,30,30,30,30,45,45,45,45,45,45,45,45,45,45,60,60,60,60,60,60,60,60,60,60,60,60,60,75,75,75,75,75,75,75,75,75,75,75,75,75,75,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,135,135,135,135,135,135,135,135,135,135,135,135,135,135,135,135,135,135,135,135,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,195,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210

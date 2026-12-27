@@ -34,15 +34,17 @@ serial wire and renders whole rows. A 1571 runs at 2 MHz while it computes. Noth
 | 1541 | 2.72 M | 0.36 |
 | 1571 | 2.01 M | 0.49 |
 | 1541 and 1571 | 1.58 M | 0.62 |
+| two 1541s (measured in VirtualC64) | about 1.9 M | 0.51 |
 
-The picture is the same, pixel for pixel, in all four cases. Row colours: cyan for the C64, yellow for the first drive, green for the second.
+The picture is the same, pixel for pixel, in every case. Row colours: cyan for the C64, yellow for the first drive, green for the second.
 
 ## Honest limits
 
 - March is the part closest to what the late 1980s knew: Hart, Sandin and Kauffman ray traced fractals with distance estimates in 1989.
 - No earlier C64 version of Radiance Cascades, Gaussian splatting or neural cellular automata turned up in a web search. CSDb could not be
   searched properly, so this is not a claim to be first. Drives have rendered for demos before, for example Freespin (Quiss, 2021).
-- Everything here was tested in VICE 3.7.1 with emulated 1541 and 1571 drives. **None of it has run on real hardware yet.** The part most
+- Everything here was tested in VICE 3.7.1 with emulated 1541 and 1571 drives, and in this repository's VirtualC64 core with one and two
+  1541-II drives (VirtualC64 has no 1571). **None of it has run on real hardware yet.** The part most
   likely to need adjustment is March's serial transfer, which relies on exact timing in both the C64 and the drives.
 
 ## Hardware notes

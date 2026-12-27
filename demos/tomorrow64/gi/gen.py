@@ -153,9 +153,10 @@ for y in range(H):
     b = y*W
     A(f" clc\n ldx #39\n ldy FR+{b+39}\n lda toneL,y\n sta zt")
     A(f"v{y} lda FR+{b},x\n adc FL+{b},x\n bcs s{y}\n adc FD+{b},x\n bcs s{y}\n adc FU+{b},x\n bcs s{y}")
-    A(f"t{y} tay\n lda toneH,y\n adc zt\n sta screen+{b},x\n lda toneL,y\n sta zt\n dex\n bpl v{y}\n bmi u{y}")
+    A(f"t{y} tay\n lda toneH,y\n adc zt\nrw{y} sta screen+$400+{b},x\n lda toneL,y\n sta zt\n dex\n bpl v{y}\n bmi u{y}")
     A(f"s{y} lda #255\n clc\n bcc t{y}\nu{y}")
 A(" rts")
+A("rwL .byte " + ",".join(f"<(rw{y}+2)" for y in range(H))); A("rwH .byte " + ",".join(f">(rw{y}+2)" for y in range(H)))
 # ---- tables
 A(".align 256")
 tone = [min(LV-1, int(1.05*(LV-1)*(max(0, f-3)/252)**0.62 + 0.5)) for f in range(256)]
