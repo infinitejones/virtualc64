@@ -6,13 +6,13 @@ PAL = np.array([[c>>16, c>>8&255, c&255] for c in PAL], np.uint8)
 class Vice:
     def __init__(s, args, port=6502, warp=True):
         s.port = port
-        s.p = subprocess.Popen(["xvfb-run", "-a", "x64sc", "-default", "-pal", "-sounddev", "dummy", "-binarymonitor",
+        s.p = subprocess.Popen(["xvfb-run", "-a", "x64sc", "-default", "-pal", "-sounddev", "dummy", "-controlport1device", "37", "-controlport2device", "37", "-binarymonitor",
             "-binarymonitoraddress", f"ip4://127.0.0.1:{port}"] + (["-warp"] if warp else []) + args,
             stdout=open(f"/tmp/vice{port}.log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
         for _ in range(100):
             try: s.s = socket.create_connection(("127.0.0.1", port)); break
             except OSError: time.sleep(0.1)
-        s.id = 0; s.buf = b""
+        s.id = 0; s.buf = b""; s.stopped = False; s.joy(0, 0); s.joy(0, 1); s.go()
     def _recv(s, n):
         while len(s.buf) < n:
             d = s.s.recv(65536)
@@ -35,7 +35,9 @@ class Vice:
     def go(s): s.cmd(0xAA)
     def mem(s, a, b, space=0): return s.cmd(0x01, struct.pack("<BHHBH", 0, a, b, space, 0))[2:]
     def poke(s, a, data, space=0): s.cmd(0x02, struct.pack("<BHHBH", 0, a, a+len(data)-1, space, 0) + bytes(data))
-    def joy(s, v, port=1): s.cmd(0xA2, struct.pack("<HH", port, v))
+    def joy(s, v, port=1):
+        """bits up/down/left/right/fire = 1/2/4/8/16; port 1 is the C64's port 2, port 0 its port 1"""
+        s.cmd(0xA2, struct.pack("<HH", port, v ^ 0x1f))
     def clock(s):
         b = s.cmd(0x31, b"\x00"); n = struct.unpack("<H", b[:2])[0]; o = 2; r = {}
         for _ in range(n): r[b[o+1]] = struct.unpack("<H", b[o+2:o+4])[0]; o += b[o]+1
@@ -62,8 +64,8 @@ class Vice:
     def shot(s, name=None, scale=2):
         b = s.cmd(0x84, b"\x01\x00")
         ln, dw, dh, ox, oy, iw, ih, bpp = struct.unpack("<IHHHHHHB", b[:17])
-        px = np.frombuffer(b[ln+4:], np.uint8)[:dw*dh].reshape(dh, dw)[oy:oy+ih, ox:ox+iw]
-        im = Image.fromarray(PAL[px & 15])
+        px = np.frombuffer(b[ln+4:], np.uint8)[:dw*dh].reshape(dh, dw)
+        im = Image.fromarray(PAL[px & 15]); s.geom = (dw, dh, ox, oy, iw, ih)
         if name: im.resize((im.width*scale, im.height*scale), 0).save(name)
         return im
     def close(s):

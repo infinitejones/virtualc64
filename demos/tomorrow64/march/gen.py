@@ -24,7 +24,7 @@ open('drv4.inc', 'w').write(B("sqf", sqf)+B("dist", dist))
 HOR = 13
 rows = [(r-HOR)*1.6 for r in range(50)]
 c = B("rowlv", [LG(v) if v > 0 else 0 for v in rows])
-c += B("skyl", [min(9, int(1+r*.62)) for r in range(HOR+1)])
+c += B("skyl", [int(2.4*(r/HOR)**2+.3) for r in range(HOR+1)])
 c += B("lgdir", [LG(i) for i in range(129)])
 c += B("sint", [int(round(127*sin(i*2*pi/256))) for i in range(256)])
 c += B("bounce", [int(32+22*abs(sin(i*pi/128))) for i in range(256)])

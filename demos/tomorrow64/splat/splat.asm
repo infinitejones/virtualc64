@@ -31,6 +31,8 @@ start   sei
         sta $dd0d
         lda $dc0d
         lda $dd0d
+        lda #$7f
+        sta $dc00
         lda #$35
         sta $01
         ldx #$ff
@@ -134,7 +136,9 @@ _flip   lda frame           ; swap in the lower border
         lda bank
         eor #1
         sta bank
+        jsr chkspc
         jmp main
+        .include "../common/exit.inc"
 
 ; ---------------------------------------------------------------- unroll the splatter:
 ; for each footprint and sub-pixel phase, 48 rows of  ldx slot / (lda prof,x / adc buf,y / sta buf,y)*w
@@ -430,13 +434,13 @@ irq     pha
         lsr
         bcc +
         ldx el
-        cpx #16
+        cpx #11
         beq +
         inc el
 +       lsr
         bcc +
         ldx el
-        cpx #256-16
+        cpx #256-11
         beq +
         dec el
 +       lsr

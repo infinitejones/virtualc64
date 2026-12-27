@@ -84,7 +84,7 @@ oz2     adc exhi,x
         sta zh
         dec n
         bne march
-        lda #9
+        lda #2
         bne store
 hit     ldy #0              ; checkerboard only on the floor
         lda da
@@ -137,10 +137,10 @@ t0      clc
         bcs store
         cpx #7
         bcs +
-        lda #9
+        lda #2
         bne store
 +       clc
-        adc #9
+        adc #2
         lsr
 store   ldy px
         sta outb,y

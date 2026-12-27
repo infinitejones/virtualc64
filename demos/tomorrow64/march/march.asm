@@ -136,6 +136,8 @@ _run    sei
         sta $dd0d
         lda $dc0d
         lda $dd0d
+        lda #$7f
+        sta $dc00
         lda #$35
         sta $01
         lda #<rtin
@@ -161,7 +163,8 @@ _run    sei
         ldx #10
         jsr wait
         ldx #0
-_dl     lda have,x
+_dl     stx hk
+        lda have,x
         beq +
         jsr sethelp
         jsr download
@@ -748,7 +751,13 @@ c64     .block
         .bend
 
 main    jsr setup
-_row    ldy nextrow
+_row    lda $dc01           ; SPACE: hand out no more rows, let the helpers finish, then go
+        and #$10
+        bne +
+        lda #50
+        sta nextrow
+        sta quit
++       ldy nextrow
         cpy #50
         bcs _wait
         sty myrow
@@ -777,8 +786,33 @@ _wait   lda row_            ; helpers still out there?
         bmi _done
         jsr poll
         jmp _wait
-_done   jsr compose
+_done   lda quit
+        bne bye
+        jsr compose
         jmp main
+bye     ldx #0              ; give the drives back to their DOS
+_h      stx hk
+        lda have,x
+        beq +
+        jsr sethelp
+        jsr engage
+        lda #$fd
+        jsr putbyte
+        jsr release
++       ldx hk
+        inx
+        stx hk
+        cpx #2
+        bne _h
+        lda #12
+        sta cnt
+-       ldx #250
+        jsr wait
+        dec cnt
+        bne -
+        jmp leave
+quit    .byte 0
+        .include "../common/exit.inc"
 
 rowinc  lda nextrow         ; steering: every other line, for speed
         clc

@@ -1,2 +1,3 @@
 *.lbl
 __pycache__/
+/[!d]*/*.prg

@@ -60,6 +60,8 @@ init    sei
         sta $dd0d
         lda $dc0d
         lda $dd0d
+        lda #$7f
+        sta $dc00
         lda #$35
         sta $01
         ldx #$ff
@@ -193,7 +195,9 @@ main    ; one full light-transport update; each quadrant is re-solved with the n
         jsr show
         lda #1
         sta passes
+        jsr chkspc
         jmp main
+        .include "../common/exit.inc"
 
 show    jsr resolve
         ; walls
